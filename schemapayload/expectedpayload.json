@@ -1,0 +1,713 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "array",
+    "items": {
+        "$ref": "#/definitions/Welcome3Element"
+    },
+    "definitions": {
+        "Welcome3Element": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "format": "uuid"
+                },
+                "basicDetails": {
+                    "$ref": "#/definitions/BasicDetails"
+                },
+                "certifications": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/Certification"
+                    }
+                },
+                "contactDetails": {
+                    "$ref": "#/definitions/ContactDetails"
+                },
+                "educationDetails": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/EducationDetail"
+                    }
+                },
+                "experienceDetails": {
+                    "$ref": "#/definitions/ExperienceDetails"
+                },
+                "jobMatchingPreferences": {
+                    "$ref": "#/definitions/JobMatchingPreferences"
+                },
+                "mappingIDs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/MappingID"
+                    }
+                },
+                "metadata": {
+                    "$ref": "#/definitions/Metadata"
+                },
+                "personalDetails": {
+                    "$ref": "#/definitions/PersonalDetails"
+                },
+                "resumes": {
+                    "$ref": "#/definitions/Resumes"
+                },
+                "skills": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/Skill"
+                    }
+                },
+                "isFresher": {
+                    "type": "null"
+                },
+                "hasPFAccount": {
+                    "type": "null"
+                },
+                "intrestedInApprenticeship": {
+                    "type": "null"
+                },
+                "personalPhoto": {
+                    "type": "null"
+                },
+                "emergencyContact": {
+                    "type": "null"
+                },
+                "summary": {
+                    "type": "null"
+                },
+                "addresses": {
+                    "$ref": "#/definitions/Addresses"
+                },
+                "webLinks": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/WebLink"
+                    }
+                }
+            },
+            "required": [
+                "addresses",
+                "basicDetails",
+                "certifications",
+                "contactDetails",
+                "educationDetails",
+                "emergencyContact",
+                "experienceDetails",
+                "hasPFAccount",
+                "id",
+                "intrestedInApprenticeship",
+                "isFresher",
+                "jobMatchingPreferences",
+                "mappingIDs",
+                "metadata",
+                "personalDetails",
+                "personalPhoto",
+                "resumes",
+                "skills",
+                "summary",
+                "webLinks"
+            ],
+            "title": "Welcome3Element"
+        },
+        "Addresses": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "currentAddress": {
+                    "$ref": "#/definitions/Address"
+                },
+                "permanentAddress": {
+                    "$ref": "#/definitions/Address"
+                },
+                "communicationAddress": {
+                    "$ref": "#/definitions/Address"
+                }
+            },
+            "required": [
+                "communicationAddress",
+                "currentAddress",
+                "permanentAddress"
+            ],
+            "title": "Addresses"
+        },
+        "Address": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "address": {
+                    "type": "null"
+                },
+                "city": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string"
+                        }
+                    ]
+                },
+                "country": {
+                    "type": "null"
+                },
+                "latitude": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string"
+                        }
+                    ]
+                },
+                "longitude": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string"
+                        }
+                    ]
+                },
+                "pincode": {
+                    "anyOf": [
+                        {
+                            
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "state": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string"
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "address",
+                "city",
+                "country",
+                "latitude",
+                "longitude",
+                "pincode",
+                "state"
+            ],
+            "title": "Address"
+        },
+        "BasicDetails": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "firstName": {
+                    "type": "string"
+                },
+                "middleName": {
+                    "type": "null"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "dateOfBirth": {
+                    "type": "string",
+                    "format": "date"
+                },
+                "gender": {
+                    "type": "string"
+                },
+                "maritalStatus": {
+                    "type": "null"
+                }
+            },
+            "required": [
+                "dateOfBirth",
+                "firstName",
+                "gender",
+                "lastName",
+                "maritalStatus",
+                "middleName"
+            ],
+            "title": "BasicDetails"
+        },
+        "Certification": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "name": {
+                    "type": "null"
+                },
+                "monthOfCertification": {
+                    "type": "null"
+                },
+                "yearOfCertification": {
+                    "type": "null"
+                }
+            },
+            "required": [
+                "monthOfCertification",
+                "name",
+                "yearOfCertification"
+            ],
+            "title": "Certification"
+        },
+        "ContactDetails": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "primaryEmail": {
+                    "$ref": "#/definitions/PrimaryEmail"
+                },
+                "primaryMobileNumber": {
+                    "$ref": "#/definitions/PrimaryMobileNumber"
+                }
+            },
+            "required": [
+                "primaryEmail",
+                "primaryMobileNumber"
+            ],
+            "title": "ContactDetails"
+        },
+        "PrimaryEmail": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "isVerified": {
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "email",
+                "isVerified"
+            ],
+            "title": "PrimaryEmail"
+        },
+        "PrimaryMobileNumber": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "countryCode": {
+                    "type": "string"
+                },
+                "mobileNumber": {
+                    "type": "string"
+                },
+                "isVerified": {
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "countryCode",
+                "isVerified",
+                "mobileNumber"
+            ],
+            "title": "PrimaryMobileNumber"
+        },
+        "EducationDetail": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "courseName": {
+                    "type": "null"
+                },
+                "educationLevel": {
+                    "type": "string"
+                },
+                "grade": {
+                    "type": "null"
+                },
+                "institute": {
+                    "type": "null"
+                },
+                "courseType": {
+                    "type": "null"
+                },
+                "isHighestQualification": {
+                    "type": "boolean"
+                },
+                "monthOfCompletion": {
+                    "type": "null"
+                },
+                "specialization": {
+                    "type": "null"
+                },
+                "university": {
+                    "type": "null"
+                },
+                "yearOfCompletion": {
+                    "type": "null"
+                },
+                "gradeType": {
+                    "type": "null"
+                }
+            },
+            "required": [
+                "courseName",
+                "courseType",
+                "educationLevel",
+                "grade",
+                "gradeType",
+                "institute",
+                "isHighestQualification",
+                "monthOfCompletion",
+                "specialization",
+                "university",
+                "yearOfCompletion"
+            ],
+            "title": "EducationDetail"
+        },
+        "ExperienceDetails": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "totalMonthsOfExperience": {
+                    "type": "integer"
+                },
+                "employmentHistory": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/EmploymentHistory"
+                    }
+                }
+            },
+            "required": [
+                "employmentHistory",
+                "totalMonthsOfExperience"
+            ],
+            "title": "ExperienceDetails"
+        },
+        "EmploymentHistory": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "employmentType": {
+                    "type": "null"
+                },
+                "endMonth": {
+                    "type": "null"
+                },
+                "endYear": {
+                    "type": "null"
+                },
+                "industry": {
+                    "type": "null"
+                },
+                "isCurrentJob": {
+                    "type": "null"
+                },
+                "jobTitle": {
+                    "type": "null"
+                },
+                "organisationName": {
+                    "type": "null"
+                },
+                "payrollCompanyName": {
+                    "type": "null"
+                },
+                "role": {
+                    "type": "null"
+                },
+                "startMonth": {
+                    "type": "null"
+                },
+                "startYear": {
+                    "type": "null"
+                },
+                "workingHours": {
+                    "type": "null"
+                }
+            },
+            "required": [
+                "employmentType",
+                "endMonth",
+                "endYear",
+                "industry",
+                "isCurrentJob",
+                "jobTitle",
+                "organisationName",
+                "payrollCompanyName",
+                "role",
+                "startMonth",
+                "startYear",
+                "workingHours"
+            ],
+            "title": "EmploymentHistory"
+        },
+        "JobMatchingPreferences": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "currentAnnualCTC": {
+                    "type": "integer"
+                },
+                "employmentTypePreference": {
+                    "type": "null"
+                },
+                "expectedAnnualCTC": {
+                    "type": "null"
+                },
+                "noticePeriod": {
+                    "type": "null"
+                },
+                "isAlumni": {
+                    "type": "null"
+                },
+                "isAssociate": {
+                    "type": "null"
+                },
+                "preferredLocations": {
+                    "type": "null"
+                },
+                "variableComponentInCurrentAnnualCTC": {
+                    "type": "null"
+                }
+            },
+            "required": [
+                "currentAnnualCTC",
+                "employmentTypePreference",
+                "expectedAnnualCTC",
+                "isAlumni",
+                "isAssociate",
+                "noticePeriod",
+                "preferredLocations",
+                "variableComponentInCurrentAnnualCTC"
+            ],
+            "title": "JobMatchingPreferences"
+        },
+        "MappingID": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "id": {
+                    "type": "null"
+                },
+                "type": {
+                    "type": "null"
+                }
+            },
+            "required": [
+                "id",
+                "type"
+            ],
+            "title": "MappingID"
+        },
+        "Metadata": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "createdAt": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "createdBy": {
+                    "type": "string"
+                },
+                "updatedBy": {
+                    "type": "string"
+                },
+                "partnerSiteId": {
+                    
+                    "type": "integer"
+                },
+                "isManuallyReviewed": {
+                    "type": "boolean"
+                },
+                "profileScore": {
+                    "type": "integer"
+                },
+                "profileSourceChannel": {
+                    "type": "string"
+                },
+                "source": {
+                    "type": "string"
+                },
+                "latestDateOfExit": {
+                    "type": "null"
+                },
+                "latestDateOfJoining": {
+                    "type": "null"
+                },
+                "createdByPersonaType": {
+                    "type": "string"
+                },
+                "attributedEventId": {
+                    "type": "null"
+                }
+            },
+            "required": [
+                "attributedEventId",
+                "createdAt",
+                "createdBy",
+                "createdByPersonaType",
+                "isManuallyReviewed",
+                "latestDateOfExit",
+                "latestDateOfJoining",
+                "partnerSiteId",
+                "profileScore",
+                "profileSourceChannel",
+                "source",
+                "updatedAt",
+                "updatedBy"
+            ],
+            "title": "Metadata"
+        },
+        "PersonalDetails": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "bloodGroup": {
+                    "type": "null"
+                },
+                "caste": {
+                    "type": "null"
+                },
+                "hasDrivingLicense": {
+                    "type": "boolean"
+                },
+                "hasOwnVehicle": {
+                    "type": "null"
+                },
+                "heightInCms": {
+                    "type": "null"
+                },
+                "hobbies": {
+                    "type": "null"
+                },
+                "languages": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "religion": {
+                    "type": "null"
+                },
+                "vision": {
+                    "type": "null"
+                },
+                "weightInKgs": {
+                    "type": "null"
+                },
+                "fathersName": {
+                    "type": "null"
+                },
+                "mothersName": {
+                    "type": "null"
+                }
+            },
+            "required": [
+                "bloodGroup",
+                "caste",
+                "fathersName",
+                "hasDrivingLicense",
+                "hasOwnVehicle",
+                "heightInCms",
+                "hobbies",
+                "languages",
+                "mothersName",
+                "religion",
+                "vision",
+                "weightInKgs"
+            ],
+            "title": "PersonalDetails"
+        },
+        "Resumes": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "latestResume": {
+                    "$ref": "#/definitions/Resume"
+                },
+                "otherResumes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/Resume"
+                    }
+                }
+            },
+            "required": [
+                "latestResume",
+                "otherResumes"
+            ],
+            "title": "Resumes"
+        },
+        "Resume": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "documentId": {
+                    "type": "null"
+                },
+                "filename": {
+                    "type": "null"
+                },
+                "updatedAt": {
+                    "type": "null"
+                },
+                "isResumeParsed": {
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "documentId",
+                "filename",
+                "isResumeParsed",
+                "updatedAt"
+            ],
+            "title": "Resume"
+        },
+        "Skill": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "totalMonthsOfExperience": {
+                    "type": "null"
+                },
+                "proficiencyLevel": {
+                    "type": "null"
+                }
+            },
+            "required": [
+                "name",
+                "proficiencyLevel",
+                "totalMonthsOfExperience"
+            ],
+            "title": "Skill"
+        },
+        "WebLink": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "link": {
+                    "type": "null"
+                },
+                "type": {
+                    "type": "null"
+                }
+            },
+            "required": [
+                "link",
+                "type"
+            ],
+            "title": "WebLink"
+        }
+    }
+}
